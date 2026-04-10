@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Stats bar -->
+    <header id="stats-bar">
+      <div class="stat">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">BEST</span>
+        <span class="stat-value" id="best">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">LVL</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">LINES</span>
+        <span class="stat-value" id="lines">0</span>
+      </div>
+    </header>
+
+    <!-- Game row: hold | board | next -->
+    <main id="game-area">
+      <div id="panel-hold">
+        <div class="panel-label">HOLD</div>
+        <canvas id="hold-canvas"></canvas>
+      </div>
+
+      <div id="board-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div id="overlay" class="hidden">
+          <div id="overlay-inner">
+            <div id="overlay-title"></div>
+            <div id="overlay-sub"></div>
+            <button id="overlay-btn"></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-next">
+        <div class="panel-label">NEXT</div>
+        <canvas id="next-canvas"></canvas>
+      </div>
+    </main>
+
+    <!-- On-screen controls -->
+    <div id="controls">
+      <!-- D-pad: left cluster -->
+      <div class="ctrl-group" id="ctrl-dpad">
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="btn-left"  aria-label="Move Left">&#9668;</button>
+          <button class="ctrl-btn" id="btn-down"  aria-label="Soft Drop">&#9660;</button>
+          <button class="ctrl-btn" id="btn-right" aria-label="Move Right">&#9658;</button>
+        </div>
+        <div class="ctrl-row">
+          <button class="ctrl-btn ctrl-wide" id="btn-drop" aria-label="Hard Drop">DROP</button>
+        </div>
+      </div>
+
+      <!-- Center: pause -->
+      <div class="ctrl-group" id="ctrl-center">
+        <button class="ctrl-btn ctrl-sm" id="btn-pause" aria-label="Pause">&#9646;&#9646;</button>
+      </div>
+
+      <!-- Action: right cluster -->
+      <div class="ctrl-group" id="ctrl-actions">
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="btn-rotate-ccw" aria-label="Rotate CCW">&#8634;</button>
+          <button class="ctrl-btn" id="btn-rotate-cw"  aria-label="Rotate CW">&#8635;</button>
+        </div>
+        <div class="ctrl-row">
+          <button class="ctrl-btn ctrl-wide" id="btn-hold-btn" aria-label="Hold">HOLD</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- #app -->
+
+  <script src="game.js"></script>
+</body>
+</html>
