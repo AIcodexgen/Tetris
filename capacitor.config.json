@@ -1,0 +1,12 @@
+{
+  "appId": "com.classic.tetris",
+  "appName": "Tetris",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#111111"
+  }
+}
